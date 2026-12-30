@@ -71,7 +71,13 @@ def liner(front):
                 (inside + 120, high), (wide - 96, high + (edge - high) * 0.28),
                 (wide - 32, edge + 8), (wide, edge),
             ]
-            row = [[x, y, side * z] for z, y in cross]
+            row = []
+            for z, y in cross:
+                # Wrap the two inboard bed brackets. Fade out before the
+                # shoulders of the tyre and keep the fender return unchanged.
+                if not front:
+                    z += 16 * max(0, min(1, (310 - abs(dx)) / 110)) * max(0, min(1, (660 - z) / 70))
+                row.append([x, y, side * z])
             if last:
                 for a, b, c, d in zip(last, row, row[1:], last[1:]):
                     panels.extend(((a, b, c), (a, c, d)) if side > 0 else

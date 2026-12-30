@@ -39,7 +39,7 @@
       "prebuild/meshes/trucks_mod_scout_tuning_trv_altivuelco_original": "9bdac00c29914a0e7109a5d6da3928a24dc0a25dda494dc612112fd4303619e8",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_antivuelco_original": "c9bdbe84d2110e12f9b153f5c62613474976c84bac4425781a8418ab527dd7f2",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_bumper2": "78be022f3ec3d006a7ddaa58af60be56ed0b5fdb90a4f0e52fca2f216aac534d",
-      "prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original": "fc1c04bf809cd9df5b7a0eb73549f3bf74ff3be0071f382b610964a8453c3c1c",
+      "prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original": "560a3e8d1dccefb01ea62f6bffaca68d8c9dc90fcf29c6091116ec03680875d0",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_decoracion_laterales": "ad89fbfed628af4d74458cfb10aa1f94373559b18eb8c95e063fa444019f135c",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_emblema1": "d778b0a7f0e765fe033973041b7b77f02e7bf12f7c725318c422035986c5a5fa",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_emblema2": "7c7b05a38c6e90af48e7c29eaed9ade30bb286aa58398befcb799468e3af937c",
@@ -163,8 +163,14 @@
         "prebuild/textures/pct/trucks_trv_well__d_a.pct": null,
         "prebuild/textures/pct/trucks_trv_well__sh_d.pct": null
       }
+    },
+    "5.12.3": {
+      "Hilux2026.pak": {
+        "prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original": "fc1c04bf809cd9df5b7a0eb73549f3bf74ff3be0071f382b610964a8453c3c1c"
+      },
+      "pc.pak": {}
     }
   },
-  "release": "5.12.3",
+  "release": "5.12.4",
   "version": "5.0.1"
 }

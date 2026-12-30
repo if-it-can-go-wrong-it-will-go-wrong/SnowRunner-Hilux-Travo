@@ -51,7 +51,14 @@ def check_rear_opening(panels):
             dx, dy = x.reshape(-1, 1) - a[use, 0], y.reshape(-1, 1) - a[use, 1]
             s = (dx * v[:, 1] - dy * v[:, 0]) / det
             t = (dy * u[:, 0] - dx * u[:, 1]) / det
-            assert ((s >= 0) & (t >= 0) & (s + t <= 1)).any(axis=1).all()
+            hit = (s >= 0) & (t >= 0) & (s + t <= 1)
+            assert hit.any(axis=1).all()
+            if axis == 1:
+                # The outer ends of the bed brackets reach 559 mm from centre.
+                z = sign * triangles[use, :, 2].T
+                depth = z[0] + s * (z[1] - z[0]) + t * (z[2] - z[0])
+                brackets = (np.abs(x + 1.643) < .185) & (y >= .75)
+                assert (depth[brackets.ravel()][hit[brackets.ravel()]] > .563).all()
 
 
 def wheel_wells(data, front, textures):

@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
-title Toyota Hilux Camper ^| SnowRunner ^| 5.12.3
+title Toyota Hilux Camper ^| SnowRunner ^| 5.12.4
 echo.
-echo    TOYOTA HILUX CAMPER    /    5.12.3    /    WINDOWS x64
+echo    TOYOTA HILUX CAMPER    /    5.12.4    /    WINDOWS x64
 echo    Original Hilux 2026 by CarlosTrevino    ^|    mod.io 5690570
 echo.
 set "TOOLS=.runtime-31411-np260"

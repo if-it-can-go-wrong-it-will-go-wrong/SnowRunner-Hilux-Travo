@@ -1,6 +1,6 @@
 # Toyota Hilux Camper для SnowRunner
 
-[English](README.md) · **Українською** · [Завантажити тестову 5.12.3 для Windows](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/download/v5.12.3/Hilux-Travo-5.12.3-Windows-x64.zip) · [Про випуск](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/tag/v5.12.3)
+[English](README.md) · **Українською** · [Завантажити тестову 5.12.4 для Windows](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/download/v5.12.4/Hilux-Travo-5.12.4-Windows-x64.zip) · [Про випуск](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/tag/v5.12.4)
 
 Ми переробили [Hilux 2026 від CarlosTrevino](https://mod.io/g/snowrunner/m/prueba-para-las-personas), щоб випробувати два розкладні кемпери на пікапі з реальними пропорціями. Виберіть спорядження, пройдіть маршрут і розкладіть дах на стоянці.
 
@@ -25,7 +25,7 @@
 ## Як почати
 
 1. Зробіть резервну копію збереження. У Windows підпишіться на [Hilux 2026 v5.0.1](https://mod.io/g/snowrunner/m/prueba-para-las-personas), увімкніть мод і вийдіть із гри.
-2. Розпакуйте [ZIP для Windows x64](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/download/v5.12.3/Hilux-Travo-5.12.3-Windows-x64.zip) у нову папку. Запустіть `Travo.cmd`, підтвердьте завантаження портативних Python і NumPy та виберіть **1** для встановлення або оновлення.
+2. Розпакуйте [ZIP для Windows x64](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/download/v5.12.4/Hilux-Travo-5.12.4-Windows-x64.zip) у нову папку. Запустіть `Travo.cmd`, підтвердьте завантаження портативних Python і NumPy та виберіть **1** для встановлення або оновлення.
 3. Залиште оригінальний мод увімкненим. У гаражі в США відкрийте **Магазин вантажівок → Розвідники → Toyota Hilux Camper**. Встановіть заводську платформу й кемпер. Зупиніться надворі із запущеним двигуном і виберіть у меню **V** команду керування дахом.
 
 <details>
@@ -33,7 +33,7 @@
 
 Спершу зніміть несумісні аксесуари з кузова й даху. Для 35″ потрібна підвіска від +50 мм, для 37–39″ — +90 мм. Ігрові тексти доступні англійською та російською.
 
-Інсталятор додає пікап до локальних архівів Hilux. Для оновлення з версій від 5.12 до 5.12.2 збережіть попередню резервну копію. Пункт **2** перевіряє файли, а **3** відновлює оригінал. Перед відновленням продайте Camper та його деталі. Встановлюйте й відновлюйте мод із закритою грою.
+Інсталятор додає пікап до локальних архівів Hilux. Для оновлення з версій від 5.12 до 5.12.3 збережіть попередню резервну копію. Пункт **2** перевіряє файли, а **3** відновлює оригінал. Перед відновленням продайте Camper та його деталі. Встановлюйте й відновлюйте мод із закритою грою.
 
 Скріншоти зроблено у [5.12](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/tag/v5.12). Нове скло перевірили в грі на локальній збірці, а встановлення, оновлення й відновлення — на копіях файлів. Запуск обох машин через одну підписку ще потребує перевірки в грі.
 

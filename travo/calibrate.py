@@ -16,6 +16,7 @@ import glazing
 import i18n
 import numpy as np
 import rig
+import wells
 from mesh import geom
 
 DATA = Path(__file__).resolve().parent / "data"
@@ -177,9 +178,9 @@ def xml(n, buf):
         ui = part.find("GameData/UiDesc")
         if part.tag == "Engine":
             part.attrib.update(
-                Torque="82000",
+                Torque="70000",
                 FuelConsumption="1.85",
-                EngineResponsiveness="0.36",
+                EngineResponsiveness="0.24",
                 DamagedMinTorqueMultiplier="0.45",
                 DamagedMaxTorqueMultiplier="0.7",
             )
@@ -188,11 +189,18 @@ def xml(n, buf):
             )
         else:
             ratios = [3.6, 2.09, 1.488, 1, 0.687, 0.58]
+            # Anchor first gear to the stock Scout boxes. Keep Toyota's spacing
+            # between the six forward gears and reverse on both engine swaps.
+            direct = 3.0 * ratios[0]
             gears = part.findall("Gear")
             assert len(gears) == 6
             for g, r in zip(gears, ratios):
-                g.set("AngVel", fmt(15 / r))
-            part.find("ReverseGear").set("AngVel", fmt(15 / 3.732))
+                g.set("AngVel", fmt(direct / r))
+            part.find("ReverseGear").set("AngVel", fmt(direct / 3.732))
+            part.find("HighGear").set("AngVel", "8")
+            part.find("GameData/GearboxParams").attrib.update(
+                IsLowerMinusGearExists="true", IsLowerPlusGearExists="true"
+            )
             ui.attrib.update(UiName="Toyota 6AT 4x4", UiDesc="Six speeds | Final drive 3.909")
     if "/winches/" in n:
         root.find(".//UiDesc").set("UiName", "Travo winch")
@@ -538,9 +546,8 @@ def tune(n, data):
             e.find(".//UiDesc").set("UiName", "UI_TRV_6AT")
     if "/engines/" in n:
         eng = root[0][0]
-        eng.attrib.update(
-            BrakesDelay="0", MaxDeltaAngVel="0.01", EngineResponsiveness="0.24", Torque="70000"
-        )
+        # Limit the initial increase in wheel speed without cutting towing torque.
+        eng.attrib.update(BrakesDelay="0", MaxDeltaAngVel="0.008")
         alt = copy.deepcopy(eng)
         alt.attrib.update(
             Name="trv_24", Torque="56000", EngineResponsiveness="0.21", FuelConsumption="1.62"
@@ -700,9 +707,12 @@ def conversion(donor):
     with ZipFile(cache) as interim:
         changes = cockpit.create(interim)
         changes[cockpit.truckpath] = truck_edits(changes[cockpit.truckpath])
-        changes.update(fitment.create(interim, details.patch(changes[cockpit.bodypath])))
+        cab = details.patch(changes[cockpit.bodypath], wells.liner(True))
+        changes.update(fitment.create(interim, cab))
+        tub = fitment.TUNE + fitment.BED
+        changes[tub] = wells.bed(changes[tub])
         changes[cockpit.truckpath] = glazing.view(changes[cockpit.truckpath])
-        changes[cockpit.bodypath] = glazing.convert(changes[cockpit.bodypath])
+        changes[cockpit.bodypath] = wells.truck(glazing.convert(changes[cockpit.bodypath]))
         assert changes.keys() <= set(interim.namelist())
         for n in interim.namelist():
             buf = changes[n] if n in changes else interim.read(n)
@@ -723,6 +733,7 @@ def colours(donor):
 
     path = "prebuild/textures/pct/trucks_"
     yield from glazing.textures(donor)
+    yield from wells.textures(donor)
     template = donor.read(path + "NegroPantalla__d_a.pct")
     assert len(template) == 1398286 and template[38] == 51
     for file in sorted(DATA.glob("*.bc7z")):

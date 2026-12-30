@@ -115,10 +115,10 @@ def handles(s):
         assert np.min(np.linalg.norm(v[idx[faces, 1]] - v[idx[faces, 0]], axis=1)) > 0.0005
 
 
-def tail(b, registry, added, patches):
+def tail(b, registry, added, patches, start=None):
     # Damage metadata is per mesh, with a full partition of the vertex indices.
-    k = b.index(b"ShaftL_In\0") - 12 + 386
-    assert struct.unpack_from("<I", b, k)[0] == len(registry) == 96
+    k = b.index(b"ShaftL_In\0") - 12 + 386 if start is None else start
+    assert struct.unpack_from("<I", b, k)[0] == len(registry) == (96 if start is None else 30)
     k += 4
     for j, n in registry:
         count = struct.unpack_from("<I", b, k + 8)[0]
@@ -216,7 +216,7 @@ def feed(s, rid, polys, bone, matname, changes, added):
     )
 
 
-def patch(data):
+def patch(data, front_liners):
     frame = np.frombuffer(data, "<f4", count=16, offset=data.index(b"BoneSteering\0") + 13).reshape(
         4, 4
     )
@@ -253,11 +253,14 @@ def patch(data):
             handles(s)
         if j == 36:
             feed(s, 0, ducts, 0, "Negro5", ins, added)
+        if j == 52:
+            assert s["node"] == "GuardafangoPlastico.001"
+            feed(s, 0, front_liners, 0, "Negro7", ins, added)
         if j == 96:
             feed(s, 7, spoke, 1, "Negro7", ins, added)
 
     b = bytearray(process(data, modify))
-    assert set(added) == {36, 96}
+    assert set(added) == {36, 52, 96}
     tail(b, registry, added, ins)
     for i, chunk in sorted(ins, reverse=True):
         b[i:i] = chunk

@@ -2,8 +2,8 @@
   "added": {
     "Hilux2026.pak": {
       "classes/customization_presets/trv_customization_preset.xml": "4927f7b4770be5966b794e79ef8583cca2310236c0db3df54f8f6db11b55fdfb",
-      "classes/engines/trv_engines_hilux.xml": "49ea4655422f3cc9187ae07bc14ebac74e3d2816db5e8ef3e93e2944ac06731d",
-      "classes/gearboxes/trv_gearboxes_hl.xml": "cc1123803143cd06c74bd63cb3ee54c222454bb913800c36dacf8c5aa0241498",
+      "classes/engines/trv_engines_hilux.xml": "9b31f3cc929514c4edcfd0e2f9b9b676ee494a04e73682cc89b46fd64f5dcf2b",
+      "classes/gearboxes/trv_gearboxes_hl.xml": "29a8c26cabc5f62def79d4e524f4d35703b098e049c46f21306d39a59dea71af",
       "classes/suspensions/trv_s_mod_scout.xml": "75c2859d8778cc20c2a50e0b6923aa5d440360e187bfdc33b49146c10afba5b0",
       "classes/trucks/mod_scout_tuning/trv_2wd.xml": "dc8e264b9c79732681e15e711c816adb02295ec8224ff4b9f092ecc06ca03636",
       "classes/trucks/mod_scout_tuning/trv_4wd.xml": "dc781518639bfb80f4bca60227960fc8029148a2ef753361a647210975e7f685",
@@ -39,7 +39,7 @@
       "prebuild/meshes/trucks_mod_scout_tuning_trv_altivuelco_original": "9bdac00c29914a0e7109a5d6da3928a24dc0a25dda494dc612112fd4303619e8",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_antivuelco_original": "c9bdbe84d2110e12f9b153f5c62613474976c84bac4425781a8418ab527dd7f2",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_bumper2": "78be022f3ec3d006a7ddaa58af60be56ed0b5fdb90a4f0e52fca2f216aac534d",
-      "prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original": "7fb67e5aa496e10205657d257699e20622c804879b32d652f0ffb30ab1b1bcb1",
+      "prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original": "fc1c04bf809cd9df5b7a0eb73549f3bf74ff3be0071f382b610964a8453c3c1c",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_decoracion_laterales": "ad89fbfed628af4d74458cfb10aa1f94373559b18eb8c95e063fa444019f135c",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_emblema1": "d778b0a7f0e765fe033973041b7b77f02e7bf12f7c725318c422035986c5a5fa",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_emblema2": "7c7b05a38c6e90af48e7c29eaed9ade30bb286aa58398befcb799468e3af937c",
@@ -53,7 +53,7 @@
       "prebuild/meshes/trucks_mod_scout_tuning_trv_snorkel": "aac7c10076a0767904f799881924b28ed156143e5607a1eef06810458f64c64e",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_snorkelhilux": "aac7c10076a0767904f799881924b28ed156143e5607a1eef06810458f64c64e",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_tapacajon": "342f849c20eeedb62c2625f11b5d76593fc13d27afcc47c09e211abebd8d2b39",
-      "prebuild/meshes/trucks_trv_hilux": "d0d8abb9cee29b7a47507f880a94715e8ee64d1fb67b8bd26a17ca8ccb9fb556",
+      "prebuild/meshes/trucks_trv_hilux": "0d3023aa35e43ed2c3dd77c6bb270223606dbaf623bc47398546742bb491bc68",
       "prebuild/meshes/trucks_trv_tp03": "de25bafef54923751ef002faab18bef5dd66840c08e8662da281f0c498ca5d77",
       "prebuild/meshes/trucks_trv_tp07": "da0137d6cbb5de6b025a45b304327527fc4ef21f8c511604bfdc3de36155ccdc",
       "prebuild/meshes/wheel_trv_at33_rim": "cbea77c7434574408f6dce991789ab0ed34564954f7a94b1502898113aa239de",
@@ -83,6 +83,8 @@
       "ui/textures/trv26_camper_shop.png": "d2ab6de4ba8ed1bb088ac327aa2ebd7d1f8894aea6eafee0df7841bb1e9fe227"
     },
     "pc.pak": {
+      "prebuild/textures/pct/trucks_trv_caliper__d_a.pct": "6fa16b06ace7e442169d91243267987072f04300684f6056a99c011aec43b174",
+      "prebuild/textures/pct/trucks_trv_caliper__sh_d.pct": "c6b3cd36483b85b66920a7f4e27290dcc3d842b8356ca77c9366a31545886474",
       "prebuild/textures/pct/trucks_trv_gloss__d_a.pct": "92a28bfe9c37a7747e8a607a377a3f6613433d1fef52736cab77d401be44daa1",
       "prebuild/textures/pct/trucks_trv_gloss__n_d.pct": "d1fb0bbed6c9061377221ed2a99e338b8723c23305ae266289b5a890adfeba1b",
       "prebuild/textures/pct/trucks_trv_gloss__sh_d.pct": "246ee211a72d68cc55e3696a904a0c27198cf19db9ad81dbfe290663c1bb43ae",
@@ -91,7 +93,11 @@
       "prebuild/textures/pct/trucks_trv_poly__sh_d.pct": "e69fa0a211ef43a5f5b404db620277a32d312c7b95b91c4917f3f6d1693fa7f2",
       "prebuild/textures/pct/trucks_trv_qian__d_a.pct": "e9a074d99655860978450218ea8e9aba4c63ed80fed0b415ac80aac3351e3ddb",
       "prebuild/textures/pct/trucks_trv_qian__sh_d.pct": "b301b41be4010641dee1dfcdb18c2a73096c4288328f97696907108a315088dd",
+      "prebuild/textures/pct/trucks_trv_rotor__d_a.pct": "bd4fa294bcc763dadfdb0819e4a618b3eff71667d6341d07f624ab7537e043ab",
+      "prebuild/textures/pct/trucks_trv_rotor__sh_d.pct": "658536be2b43cb6dc92199313e306bdfc26217a09291a42944ab05c046e90bf9",
       "prebuild/textures/pct/trucks_trv_tint__d.pct": "c05dcfeab1f6ad40e9a7c6f76bb52bedd4721ca02c785ff86372de9300e36bbf",
+      "prebuild/textures/pct/trucks_trv_well__d_a.pct": "0afc45dad88e6cb23ce4ad023296d6a12959756ba1564a8d3a166dd59ac2d682",
+      "prebuild/textures/pct/trucks_trv_well__sh_d.pct": "a3ae1f23e738bfcc2b2465a9e3f2d050184bb5b929c06ce9af4fe7ecc4a51af3",
       "prebuild/textures/pct/trucks_trv_window__d_a.pct": "9e73d1e27134cc377bb7aa493393944fea83ebb8dc0ba9a854dddbc8d6cb040f",
       "prebuild/textures/pct/trucks_trv_window__sh_d.pct": "ab09269765c1973682a25a4e395b1aa06025ba9fb33f786eb3dd1fec37eb0a82",
       "prebuild/textures/pct/trucks_trvscreen__d_a.pct": "37e1acd49ff6f103105f2c9b89ed30be11e693600b5f11917b7ba978a0722e7d",
@@ -105,24 +111,60 @@
   "previous": {
     "5.12": {
       "Hilux2026.pak": {
+        "classes/engines/trv_engines_hilux.xml": "49ea4655422f3cc9187ae07bc14ebac74e3d2816db5e8ef3e93e2944ac06731d",
+        "classes/gearboxes/trv_gearboxes_hl.xml": "cc1123803143cd06c74bd63cb3ee54c222454bb913800c36dacf8c5aa0241498",
         "classes/trucks/travo_copy.xml": "fc3012d7691685fa6b797b37d0708327fc3b5315e82f07ebc815a820e6250d89",
+        "prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original": "7fb67e5aa496e10205657d257699e20622c804879b32d652f0ffb30ab1b1bcb1",
         "prebuild/meshes/trucks_trv_hilux": "1289e7af0dc5bb1cbadb5b00837aade5a7da2857200c29f9d9a70858bcdb0086",
         "texts/strings_english.str": "b06ac7ab236f85a9ac9190e802ed1361a986d08162f4b2fae2aaf05db709fe17",
         "texts/strings_russian.str": "0ee68db2b8f2ef9015c6020bb22a740a60eb2f10480923618cb4ba1e6c4c5e28"
       },
       "pc.pak": {
+        "prebuild/textures/pct/trucks_trv_caliper__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_caliper__sh_d.pct": null,
+        "prebuild/textures/pct/trucks_trv_rotor__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_rotor__sh_d.pct": null,
+        "prebuild/textures/pct/trucks_trv_well__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_well__sh_d.pct": null,
         "prebuild/textures/pct/trucks_trv_window__d_a.pct": null,
         "prebuild/textures/pct/trucks_trv_window__sh_d.pct": null
       }
     },
     "5.12.1": {
       "Hilux2026.pak": {
+        "classes/engines/trv_engines_hilux.xml": "49ea4655422f3cc9187ae07bc14ebac74e3d2816db5e8ef3e93e2944ac06731d",
+        "classes/gearboxes/trv_gearboxes_hl.xml": "cc1123803143cd06c74bd63cb3ee54c222454bb913800c36dacf8c5aa0241498",
+        "prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original": "7fb67e5aa496e10205657d257699e20622c804879b32d652f0ffb30ab1b1bcb1",
+        "prebuild/meshes/trucks_trv_hilux": "d0d8abb9cee29b7a47507f880a94715e8ee64d1fb67b8bd26a17ca8ccb9fb556",
         "texts/strings_english.str": "b06ac7ab236f85a9ac9190e802ed1361a986d08162f4b2fae2aaf05db709fe17",
         "texts/strings_russian.str": "0ee68db2b8f2ef9015c6020bb22a740a60eb2f10480923618cb4ba1e6c4c5e28"
       },
-      "pc.pak": {}
+      "pc.pak": {
+        "prebuild/textures/pct/trucks_trv_caliper__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_caliper__sh_d.pct": null,
+        "prebuild/textures/pct/trucks_trv_rotor__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_rotor__sh_d.pct": null,
+        "prebuild/textures/pct/trucks_trv_well__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_well__sh_d.pct": null
+      }
+    },
+    "5.12.2": {
+      "Hilux2026.pak": {
+        "classes/engines/trv_engines_hilux.xml": "49ea4655422f3cc9187ae07bc14ebac74e3d2816db5e8ef3e93e2944ac06731d",
+        "classes/gearboxes/trv_gearboxes_hl.xml": "cc1123803143cd06c74bd63cb3ee54c222454bb913800c36dacf8c5aa0241498",
+        "prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original": "7fb67e5aa496e10205657d257699e20622c804879b32d652f0ffb30ab1b1bcb1",
+        "prebuild/meshes/trucks_trv_hilux": "d0d8abb9cee29b7a47507f880a94715e8ee64d1fb67b8bd26a17ca8ccb9fb556"
+      },
+      "pc.pak": {
+        "prebuild/textures/pct/trucks_trv_caliper__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_caliper__sh_d.pct": null,
+        "prebuild/textures/pct/trucks_trv_rotor__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_rotor__sh_d.pct": null,
+        "prebuild/textures/pct/trucks_trv_well__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_well__sh_d.pct": null
+      }
     }
   },
-  "release": "5.12.2",
+  "release": "5.12.3",
   "version": "5.0.1"
 }

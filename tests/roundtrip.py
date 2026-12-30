@@ -9,7 +9,88 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "travo"))
 import install
+import wells
+from components import geometry, process, stream
+import numpy as np
 from package import PAKS, check_base, fingerprints
+
+
+def drivetrain(xml):
+    motors = xml("engines/trv_engines_hilux").findall(".//Engine")
+    assert {e.get("Name"): int(e.get("Torque")) for e in motors} == {
+        "trv_24": 56000, "trv_mod_scout_engine_0": 70000
+    }
+    assert all(float(e.get("MaxDeltaAngVel")) == .008 for e in motors)
+    gearbox = xml("gearboxes/trv_gearboxes_hl").find(".//Gearbox")
+    assert gearbox.get("Name") == "trv_g_mod_scout_default"
+    speeds = [float(g.get("AngVel")) for g in gearbox.findall("Gear")]
+    ratios = [3.600, 2.090, 1.488, 1.000, 0.687, 0.580]
+    np.testing.assert_allclose(np.multiply(speeds, ratios), 10.8, rtol=1e-6)
+    assert speeds[0] == 3 and speeds[-1] < 20
+    assert abs(float(gearbox.find("ReverseGear").get("AngVel")) * 3.732 - 10.8) < .00001
+    assert float(gearbox.find("HighGear").get("AngVel")) == 8
+    params = gearbox.find("GameData/GearboxParams")
+    for mode in ("Lower", "LowerMinus", "LowerPlus", "High"):
+        assert params.get("Is" + mode + "GearExists") == "true"
+
+
+def check_rear_opening(panels):
+    """Test back-face culled views through both original gaps, from below and outside."""
+    for sign in (-1, 1):
+        triangles = panels[sign * panels[:, :, 2].mean(1) > 0].astype(float)
+        for axis, facing, samples in (
+            (2, 1, np.linspace(.5611, .6705, 17) * sign),
+            (1, sign, np.linspace(.664, .789, 13)),
+        ):
+            a, b, c = triangles[:, :, [0, axis]].transpose(1, 0, 2)
+            u, v = b - a, c - a
+            det = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
+            use = det * facing > 1e-10
+            u, v, det = u[use], v[use], det[use]
+            x, y = np.meshgrid(np.linspace(-1.9415, -1.3435, 26), samples)
+            dx, dy = x.reshape(-1, 1) - a[use, 0], y.reshape(-1, 1) - a[use, 1]
+            s = (dx * v[:, 1] - dy * v[:, 0]) / det
+            t = (dy * u[:, 0] - dx * u[:, 1]) / det
+            assert ((s >= 0) & (t >= 0) & (s + t <= 1)).any(axis=1).all()
+
+
+def wheel_wells(data, front, textures):
+    size = int.from_bytes(data[:4], "little")
+    header = ET.fromstring(data[4 : 3 + size])
+    mats = {m.get("Name"): m for m in header.findall("Material")}
+    found = []
+
+    def inspect(s):
+        if s["node"] in ("SSVJ", "SSVJ.001"):
+            assert s["mats"][1] == "TrvBrakeDiscMetal"
+            assert s["mats"][-1] == "TrvCaliperRed"
+            found.append(s["node"])
+        if "TrvTub" not in s["mats"]:
+            return
+        found.append("TrvTub")
+        v, _, index = geometry(s)
+        for _, name, a, count, lo, num in stream(s):
+            ids = index[a : a + count]
+            assert ids.min() >= lo and ids.max() < lo + num and name in mats
+        expected = wells.liner(front)
+        p = v[index[-len(expected):]]
+        np.testing.assert_allclose(p, expected, atol=1e-6)
+        if not front:
+            check_rear_opening(p)
+        normals = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+        assert np.min(np.linalg.norm(normals, axis=1)) > 1e-6
+        mid = len(p) // 2
+        np.testing.assert_allclose(p[:mid, [0, 2, 1]] * [1, 1, -1], p[mid:], atol=1e-6)
+
+    assert process(data, inspect) == data
+    assert found == (["TrvTub", "SSVJ", "SSVJ.001"] if front else ["TrvTub"])
+    for key in (["TrvTub", "TrvBrakeDiscMetal", "TrvCaliperRed"] if front else ["TrvTub"]):
+        material = mats[key]
+        assert material.get("EmissiveMap") is None
+        for channel in ("AlbedoMap", "ShadingMap", "NormalMap"):
+            if channel in material.attrib:
+                path = material.get(channel).replace("/", "_").replace(".tga", ".pct")
+                assert "prebuild/textures/pct/" + path in textures.namelist()
 
 
 def validate(root):
@@ -23,6 +104,7 @@ def validate(root):
         assert "classes/trucks/hilux.xml" in z.namelist()
         tr = xml("trucks/travo_copy")
         assert tr.find(".//TruckData").get("TruckType") == "SCOUT"
+        drivetrain(xml)
         assert tr.find(".//UiDesc").get("UiName") == "UI_TRVC_HILUX"
         shell = z.read("prebuild/meshes/trucks_trv_hilux")
         assert shell.count(b"mesh__windshield\0") == 1
@@ -33,6 +115,9 @@ def validate(root):
         assert camera.get("WindshieldDiffuseTexture") == window.get("AlbedoMap")
         assert camera.get("WindshieldShadingTexture") == window.get("ShadingMap")
         with zipfile.ZipFile(root / "pc.pak") as textures:
+            wheel_wells(shell, True, textures)
+            bed = z.read("prebuild/meshes/trucks_mod_scout_tuning_trv_cajon_original")
+            wheel_wells(bed, False, textures)
             for key in ("AlbedoMap", "ShadingMap"):
                 name = window.get(key).replace("/", "_").replace(".tga", ".pct")
                 assert "prebuild/textures/pct/" + name in textures.namelist()
@@ -141,7 +226,9 @@ def exercise(source):
                 assert fingerprints(root) == signature
     check_base(source)
     print(
-        "PASS: both trucks, 4 campers, 3 suspensions, 5 tyre sizes, 8 paints, 2 languages, reinstall, rollback, restore and unknown file refusal."
+        "PASS: both trucks, 2 diesels, 6AT, low ranges, wheel wells, brakes, 4 campers, "
+        "3 suspensions, 5 tyre sizes, 8 paints, 2 languages, reinstall, rollback, restore "
+        "and unknown file refusal."
     )
 
 

@@ -26,10 +26,10 @@ def item(stem, uid, en, ru, ed, rd):
 item(
     "travo_copy",
     "HILUX",
-    "Toyota Hilux Travo (Copy)",
-    "Toyota Hilux Travo (копия)",
-    "Local left-hand-drive conversion of Hilux 2026 by CarlosTrevino. Two diesel engines, switchable 4WD and QIAN slide-in campers.",
-    "Леворульная копия Hilux 2026 от CarlosTrevino. Два дизельных двигателя, подключаемый полный привод и жилые модули QIAN.",
+    "Toyota Hilux Camper",
+    "Toyota Hilux Camper",
+    "A left-hand-drive expedition pickup based on Hilux 2026 by CarlosTrevino. Choose a diesel engine, switchable 4WD and a QIAN TP03 or TP07 camper.",
+    "Экспедиционный пикап с левым рулём на основе Hilux 2026 от CarlosTrevino. На выбор два дизельных двигателя, подключаемый полный привод и жилые модули QIAN TP03 и TP07.",
 )
 item(
     "trv_engines_hilux",

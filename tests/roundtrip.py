@@ -23,6 +23,7 @@ def validate(root):
         assert "classes/trucks/hilux.xml" in z.namelist()
         tr = xml("trucks/travo_copy")
         assert tr.find(".//TruckData").get("TruckType") == "SCOUT"
+        assert tr.find(".//UiDesc").get("UiName") == "UI_TRVC_HILUX"
         shell = z.read("prebuild/meshes/trucks_trv_hilux")
         assert shell.count(b"mesh__windshield\0") == 1
         size = int.from_bytes(shell[:4], "little")
@@ -72,6 +73,13 @@ def validate(root):
         for lang in ("english", "russian"):
             words = z.read("texts/strings_" + lang + ".str").decode("utf-16")
             assert words.count("UI_TRVC_") == 88 and "UI_MOD_SCOUT_NAME" in words
+            titles = [
+                line.split(None, 1)[1]
+                for line in words.splitlines()
+                if line.startswith("UI_TRVC_HILUX\t")
+            ]
+            assert titles == ['"Toyota Hilux Camper"']
+            assert "CarlosTrevino" in words
         assert (
             len(
                 xml("customization_presets/trv_customization_preset").findall(

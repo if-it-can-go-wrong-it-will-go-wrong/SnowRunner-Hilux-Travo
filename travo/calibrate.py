@@ -19,7 +19,7 @@ import rig
 from mesh import geom
 
 DATA = Path(__file__).resolve().parent / "data"
-title = "Toyota Hilux Travo 2.8 4x4 [COPY]"
+title = "Toyota Hilux Camper"
 
 
 def bounds(b):

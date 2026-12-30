@@ -9,13 +9,17 @@ KIT = Path(__file__).resolve().parent
 REFERENCE = json.loads((KIT / "verified.json").read_text("utf-8"))
 BASE = REFERENCE["base"]
 ADDED = REFERENCE["added"]
-PREVIOUS = {name: dict(entries) for name, entries in ADDED.items()}
-for archive, delta in REFERENCE["previous_5_12"].items():
-    for member, old_sha in delta.items():
-        if old_sha is None:
-            del PREVIOUS[archive][member]
-        else:
-            PREVIOUS[archive][member] = old_sha
+RELEASE = REFERENCE["release"]
+MANIFESTS = {"installed": ADDED}
+for version, changes in REFERENCE["previous"].items():
+    previous = {name: dict(entries) for name, entries in ADDED.items()}
+    for archive, delta in changes.items():
+        for member, old_sha in delta.items():
+            if old_sha is None:
+                del previous[archive][member]
+            else:
+                previous[archive][member] = old_sha
+    MANIFESTS[version] = previous
 PAKS = ("Hilux2026.pak", "pc.pak")
 STRINGS = {"texts/strings_english.str", "texts/strings_russian.str"}
 MOD_ID = "5690570"

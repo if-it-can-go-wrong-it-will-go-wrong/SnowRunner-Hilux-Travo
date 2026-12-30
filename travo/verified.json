@@ -76,8 +76,8 @@
       "prebuild/meshes/wheels_trv_at39_tire": "74a4ffd7e8f3711603d0b8a20c9459759fc9faca2076fd43f046f3dfbb605df4",
       "prebuild/meshes/wheels_trv_caucho1": "ff50a6af78676b609d528aeff2e84a63a92ba4aa070a4522ac17f6f0672406bd",
       "prebuild/meshes/wheels_trv_rin1": "baf0c2b8d5929de8d0345e939ace7f0f8dc121bba7d5a029d700ae363107209f",
-      "texts/strings_english.str": "b06ac7ab236f85a9ac9190e802ed1361a986d08162f4b2fae2aaf05db709fe17",
-      "texts/strings_russian.str": "0ee68db2b8f2ef9015c6020bb22a740a60eb2f10480923618cb4ba1e6c4c5e28",
+      "texts/strings_english.str": "f2f70bc8543177bfc52b0c887c7ad414629559c2201da21b72d9a445c17297de",
+      "texts/strings_russian.str": "47a2c02fceac9f4b0cfb48c3ccf765032eb33ad1103470832745e37be100fd53",
       "ui/textures/trv26_camper_brand.png": "169dba4f6dbc476df5fb4ec52635fabec7b47fd7aad338282c57aeef8fbbe1b4",
       "ui/textures/trv26_camper_mini.png": "51599e9b00a3bbdf6e4a4cb81837205f18874bf242da28d2d0b79230b98a8039",
       "ui/textures/trv26_camper_shop.png": "d2ab6de4ba8ed1bb088ac327aa2ebd7d1f8894aea6eafee0df7841bb1e9fe227"
@@ -102,16 +102,27 @@
     "Hilux2026.pak": "12c3105097c673c9471463587478a23969a33d1ba6e136e6888bfa0f48351915",
     "pc.pak": "053ba2edcb63a9666480fe263f2f329bf3afd2946ef7423089a7d6a4c3a02f34"
   },
-  "previous_5_12": {
-    "Hilux2026.pak": {
-      "classes/trucks/travo_copy.xml": "fc3012d7691685fa6b797b37d0708327fc3b5315e82f07ebc815a820e6250d89",
-      "prebuild/meshes/trucks_trv_hilux": "1289e7af0dc5bb1cbadb5b00837aade5a7da2857200c29f9d9a70858bcdb0086"
+  "previous": {
+    "5.12": {
+      "Hilux2026.pak": {
+        "classes/trucks/travo_copy.xml": "fc3012d7691685fa6b797b37d0708327fc3b5315e82f07ebc815a820e6250d89",
+        "prebuild/meshes/trucks_trv_hilux": "1289e7af0dc5bb1cbadb5b00837aade5a7da2857200c29f9d9a70858bcdb0086",
+        "texts/strings_english.str": "b06ac7ab236f85a9ac9190e802ed1361a986d08162f4b2fae2aaf05db709fe17",
+        "texts/strings_russian.str": "0ee68db2b8f2ef9015c6020bb22a740a60eb2f10480923618cb4ba1e6c4c5e28"
+      },
+      "pc.pak": {
+        "prebuild/textures/pct/trucks_trv_window__d_a.pct": null,
+        "prebuild/textures/pct/trucks_trv_window__sh_d.pct": null
+      }
     },
-    "pc.pak": {
-      "prebuild/textures/pct/trucks_trv_window__d_a.pct": null,
-      "prebuild/textures/pct/trucks_trv_window__sh_d.pct": null
+    "5.12.1": {
+      "Hilux2026.pak": {
+        "texts/strings_english.str": "b06ac7ab236f85a9ac9190e802ed1361a986d08162f4b2fae2aaf05db709fe17",
+        "texts/strings_russian.str": "0ee68db2b8f2ef9015c6020bb22a740a60eb2f10480923618cb4ba1e6c4c5e28"
+      },
+      "pc.pak": {}
     }
   },
-  "release": "5.12.1",
+  "release": "5.12.2",
   "version": "5.0.1"
 }

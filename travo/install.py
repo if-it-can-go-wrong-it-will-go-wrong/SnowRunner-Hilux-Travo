@@ -14,9 +14,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from package import (
     BASE,
+    MANIFESTS,
     MOD_ID,
     PAKS,
-    PREVIOUS,
+    RELEASE,
     build,
     check_archive,
     check_base,
@@ -90,21 +91,25 @@ def status(root, backup):
         "Unrecognized archives. Use clean Hilux 2026 v5.0.1 files. No usable backup found.",
     )
     check_base(backup)
-    states = set()
+    # A name-only update can share its entire texture archive with an older release.
+    # Identify versions consistent with both archives, checking shared hashes once.
+    candidates = set(MANIFESTS)
     for name in PAKS:
         if current[name] == BASE[name]:
-            states.add("original")
+            candidates.clear()
             continue
-        try:
-            check_archive(name, backup / name, root / name)
-            states.add("installed")
-        except ValueError as error:
+        for manifest in MANIFESTS.values():
             try:
-                check_archive(name, backup / name, root / name, PREVIOUS)
+                check_archive(name, backup / name, root / name, manifest)
             except ValueError:
-                raise error
-            states.add("5.12")
-    return next(iter(states)) if len(states) == 1 else "partial"
+                continue
+            candidates.intersection_update(
+                v for v, m in MANIFESTS.items() if m[name] == manifest[name]
+            )
+            break
+        else:
+            raise ValueError(f"Unrecognized contents in {name}. No changes made.")
+    return next((v for v in MANIFESTS if v in candidates), "partial")
 
 
 def commit(root, stage, previous, desired):
@@ -142,9 +147,11 @@ def change(action, root, backup):
     state = status(root, backup)
     if action == "install":
         if state == "installed":
-            print("Travo 5.12.1 is already installed. No changes.")
+            print(f"Hilux Camper {RELEASE} is already installed. No changes.")
             return
-        ensure(state in ("original", "5.12"), "Incomplete installation. Use Restore first.")
+        ensure(
+            state == "original" or state in MANIFESTS, "Incomplete installation. Use Restore first."
+        )
         ensure(
             not (root.parent / "190003085" / "TravoCopy.pak").exists(),
             "A separate local Travo build is present. Do not mix the two installation methods.",
@@ -170,7 +177,7 @@ def change(action, root, backup):
             desired = BASE
         commit(root, stage, before, desired)
     print(
-        "Installed. Keep Hilux 2026 enabled and look under Scouts for Toyota Hilux Travo (Copy)."
+        "Installed. Keep Hilux 2026 enabled and look under Scouts for Toyota Hilux Camper."
         if action == "install"
         else "Original Hilux 2026 restored and verified."
     )
@@ -194,7 +201,7 @@ def menu(root):
         root = Path(where).expanduser().resolve()
     print("\nHilux folder:", root)
     print("Backup folder:", backup_path())
-    print("\n  1   Install or update Travo 5.12.1 alongside the original Hilux")
+    print(f"\n  1   Install or update Toyota Hilux Camper {RELEASE} alongside the original Hilux")
     print("  2   Check files without changing anything")
     print("  3   Restore original mod (sell Travo vehicles and parts in-game first)")
     print("  0   Exit")

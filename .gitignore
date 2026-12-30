@@ -1,0 +1,15 @@
+.runtime*/
+__pycache__/
+.ruff_cache/
+*.py[cod]
+*.pak
+*.zip
+*.cfg
+*.log
+*.tmp
+*.blend*
+*.bak
+*.sav
+modio.json
+Thumbs.db
+.DS_Store

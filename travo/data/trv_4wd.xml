@@ -1,0 +1,1 @@
+<TruckAddon><TruckData AllWheelDriveInstalled="true"/><PhysicsModel Mesh="trucks/addons/invisible_mesh"/><GameData CameraPreset="hoods" Category="awd" Price="2300" UnlockByExploration="false" UnlockByRank="1"><UiDesc UiName="UI_TRVC_4WD" UiDesc="UI_TRVC_4WD_DESC"/><InstallSocket Type="trv_transfer"/></GameData></TruckAddon>

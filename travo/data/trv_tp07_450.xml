@@ -1,0 +1,52 @@
+<TruckAddon>
+  <TruckData />
+  <PoweredConstraints>
+    <Group ExternalUi="true" Id="trv_qian07" LocaleUid="UI_TRVC_TP07_ACTION" ParentBodies="BoneTrv07Roof_cdt,BoneTrv07Left_cdt,BoneTrv07Right_cdt,BoneTrv07Front_cdt,BoneTrv07Rear_cdt,BoneTrv07Dwell_cdt">
+      <Constraint Name="Qian07Roof" InitialFix="false" TerminalFix="false" Position="1.56" SpeedMultUnfolding="1.077818" SpeedMultFolding="0.27" />
+      <Constraint Name="Qian07Sides" InitialFix="false" TerminalFix="false" Position="90" SpeedMultUnfolding="0.24" SpeedMultFolding="0.39" />
+      <Constraint Name="Qian07Ends" InitialFix="false" TerminalFix="false" Position="90" SpeedMultUnfolding="0.345" SpeedMultFolding="0.33" />
+      <Constraint Name="Qian07Dwell" InitialFix="false" TerminalFix="false" Position="0.81" SpeedMultUnfolding="0.5596364" SpeedMultFolding="0.54" />
+    </Group>
+  </PoweredConstraints>
+  <PhysicsModel Mesh="trucks/trv_tp07" AcceptVisualDamage="false">
+    <NetSync Legacy="true" />
+    <Body Mass="443" CenterOfMassOffset="(0.3880363; -0.07363883; -0.03741761)" ImpactType="Truck">
+      <Constraint Type="Rigid" />
+      <Body ModelFrame="BoneTrv07Roof_cdt" Mass="2" NoFoliageCollisions="true" Collisions="None" AngularDamping="0.05" LinearDamping="0" GravityFactor="1">
+        <Constraint Type="Prismatic" Name="Qian07Roof" AxisLocal="(0; 1; 0)" MinLimit="-0.002" MaxLimit="1.562">
+          <Motor Type="Position" Damping="1" Force="4500" Tau="0.8" />
+        </Constraint>
+      </Body>
+      <Body ModelFrame="BoneTrv07Left_cdt" Mass="1" NoFoliageCollisions="true" Collisions="None" AngularDamping="0.05" LinearDamping="0" GravityFactor="1">
+        <Constraint Type="Hinge" Name="Qian07Sides" AxisLocal="(1; 0; 0)" MinLimit="-0.25" MaxLimit="90.25">
+          <Motor Type="Position" Damping="1" Force="220" Tau="0.35" />
+        </Constraint>
+      </Body>
+      <Body ModelFrame="BoneTrv07Right_cdt" Mass="1" NoFoliageCollisions="true" Collisions="None" AngularDamping="0.05" LinearDamping="0" GravityFactor="1">
+        <Constraint Type="Hinge" Name="Qian07Sides" AxisLocal="(-1; 0; 0)" MinLimit="-0.25" MaxLimit="90.25">
+          <Motor Type="Position" Damping="1" Force="220" Tau="0.35" />
+        </Constraint>
+      </Body>
+      <Body ModelFrame="BoneTrv07Front_cdt" Mass="1" NoFoliageCollisions="true" Collisions="None" AngularDamping="0.05" LinearDamping="0" GravityFactor="1">
+        <Constraint Type="Hinge" Name="Qian07Ends" AxisLocal="(0; 0; -1)" MinLimit="-0.25" MaxLimit="90.25">
+          <Motor Type="Position" Damping="1" Force="220" Tau="0.35" />
+        </Constraint>
+      </Body>
+      <Body ModelFrame="BoneTrv07Rear_cdt" Mass="1" NoFoliageCollisions="true" Collisions="None" AngularDamping="0.05" LinearDamping="0" GravityFactor="1">
+        <Constraint Type="Hinge" Name="Qian07Ends" AxisLocal="(0; 0; 1)" MinLimit="-0.25" MaxLimit="90.25">
+          <Motor Type="Position" Damping="1" Force="220" Tau="0.35" />
+        </Constraint>
+      </Body>
+      <Body ModelFrame="BoneTrv07Dwell_cdt" Mass="1" NoFoliageCollisions="true" Collisions="None" AngularDamping="0.05" LinearDamping="0" GravityFactor="1">
+        <Constraint Type="Prismatic" Name="Qian07Dwell" AxisLocal="(0; -1; 0)" MinLimit="-0.002" MaxLimit="0.812">
+          <Motor Type="Position" Damping="1" Force="4500" Tau="0.8" />
+        </Constraint>
+      </Body>
+    </Body>
+  </PhysicsModel>
+  <GameData CameraPreset="addon_2" Category="frame_addons" Price="2000" UnlockByExploration="false" UnlockByRank="1">
+    <UiDesc UiName="UI_TRVC_TP07_450" UiDesc="UI_TRVC_TP07_450_DESC" />
+    <InstallSocket Type="trv_pop" />
+    <RequiredAddon Types="trv_cajon_original" />
+  </GameData>
+</TruckAddon>

@@ -16,6 +16,7 @@ from package import (
     BASE,
     MOD_ID,
     PAKS,
+    PREVIOUS,
     build,
     check_archive,
     check_base,
@@ -89,10 +90,21 @@ def status(root, backup):
         "Unrecognized archives. Use clean Hilux 2026 v5.0.1 files. No usable backup found.",
     )
     check_base(backup)
+    states = set()
     for name in PAKS:
-        if current[name] != BASE[name]:
+        if current[name] == BASE[name]:
+            states.add("original")
+            continue
+        try:
             check_archive(name, backup / name, root / name)
-    return "partial" if any(current[n] == BASE[n] for n in PAKS) else "installed"
+            states.add("installed")
+        except ValueError as error:
+            try:
+                check_archive(name, backup / name, root / name, PREVIOUS)
+            except ValueError:
+                raise error
+            states.add("5.12")
+    return next(iter(states)) if len(states) == 1 else "partial"
 
 
 def commit(root, stage, previous, desired):
@@ -130,14 +142,17 @@ def change(action, root, backup):
     state = status(root, backup)
     if action == "install":
         if state == "installed":
-            print("Travo 5.12 is already installed. No changes.")
+            print("Travo 5.12.1 is already installed. No changes.")
             return
-        ensure(state == "original", "Incomplete installation. Use Restore first.")
+        ensure(state in ("original", "5.12"), "Incomplete installation. Use Restore first.")
         ensure(
             not (root.parent / "190003085" / "TravoCopy.pak").exists(),
             "A separate local Travo build is present. Do not mix the two installation methods.",
         )
-        save_original(root, backup)
+        if state == "original":
+            save_original(root, backup)
+        else:
+            check_base(backup)
     elif action == "restore":
         if state == "original":
             print("Clean original already present. No changes.")
@@ -179,7 +194,7 @@ def menu(root):
         root = Path(where).expanduser().resolve()
     print("\nHilux folder:", root)
     print("Backup folder:", backup_path())
-    print("\n  1   Install Travo 5.12 alongside the original Hilux")
+    print("\n  1   Install or update Travo 5.12.1 alongside the original Hilux")
     print("  2   Check files without changing anything")
     print("  3   Restore original mod (sell Travo vehicles and parts in-game first)")
     print("  0   Exit")

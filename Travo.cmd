@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 pushd "%~dp0" || exit /b 1
-title Hilux Travo ^| SnowRunner ^| 5.12
+title Hilux Travo ^| SnowRunner ^| 5.12.1
 echo.
-echo    HILUX TRAVO    /    5.12    /    WINDOWS x64
+echo    HILUX TRAVO    /    5.12.1    /    WINDOWS x64
 echo    Original Hilux 2026 by CarlosTrevino    ^|    mod.io 5690570
 echo.
 set "TOOLS=.runtime-31411-np260"

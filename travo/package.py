@@ -9,6 +9,13 @@ KIT = Path(__file__).resolve().parent
 REFERENCE = json.loads((KIT / "verified.json").read_text("utf-8"))
 BASE = REFERENCE["base"]
 ADDED = REFERENCE["added"]
+PREVIOUS = {name: dict(entries) for name, entries in ADDED.items()}
+for archive, delta in REFERENCE["previous_5_12"].items():
+    for member, old_sha in delta.items():
+        if old_sha is None:
+            del PREVIOUS[archive][member]
+        else:
+            PREVIOUS[archive][member] = old_sha
 PAKS = ("Hilux2026.pak", "pc.pak")
 STRINGS = {"texts/strings_english.str", "texts/strings_russian.str"}
 MOD_ID = "5690570"
@@ -43,8 +50,8 @@ def check_base(root):
     )
 
 
-def validate_files(name, entries):
-    expected = ADDED[name]
+def validate_files(name, entries, manifest=ADDED):
+    expected = manifest[name]
     seen = set()
     for path, buf in entries:
         ensure(path in expected and path not in seen, f"Unexpected entry {path}")
@@ -81,10 +88,10 @@ def write_zip(path, src, additions):
             out.writestr(ZipInfo(key), value, compress_type=ZIP_DEFLATED, compresslevel=3)
 
 
-def check_archive(name, original, result):
+def check_archive(name, original, result, manifest=ADDED):
     with ZipFile(original) as src, ZipFile(result) as dst:
         source_names = set(src.namelist())
-        expected = source_names | set(ADDED[name])
+        expected = source_names | set(manifest[name])
         ensure(
             len(dst.namelist()) == len(expected) and set(dst.namelist()) == expected,
             "Unexpected file list",
@@ -98,13 +105,13 @@ def check_archive(name, original, result):
             )
 
         def additions():
-            for n in ADDED[name]:
+            for n in manifest[name]:
                 value = dst.read(n)
                 if n in STRINGS:
                     value = b"\xff\xfe" + value[len(src.read(n)) :]
                 yield n, value
 
-        count = sum(1 for _ in validate_files(name, additions()))
+        count = sum(1 for _ in validate_files(name, additions(), manifest))
         print(f"  {name}: {len(source_names)} original, {count} Travo entries verified.")
 
 

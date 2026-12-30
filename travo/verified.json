@@ -27,7 +27,7 @@
       "classes/trucks/mod_scout_tuning/trv_tp03_800.xml": "58e3a37c689696bb6caddc8fc657774f0cdce5a5ff9ff0c802abf0d8dda6b1f1",
       "classes/trucks/mod_scout_tuning/trv_tp07_450.xml": "a45cf0eb10d233e60d42ea425334d4a31278fb60520b0b421777bc10c1232c77",
       "classes/trucks/mod_scout_tuning/trv_tp07_800.xml": "fa49579736abb99c562cdc733948354a080d549ab45ea09fc3c8b2b59df563fd",
-      "classes/trucks/travo_copy.xml": "fc3012d7691685fa6b797b37d0708327fc3b5315e82f07ebc815a820e6250d89",
+      "classes/trucks/travo_copy.xml": "26698d1fb957070206b141d541f93ba1a18a77d494157e8cc15a0a9c2b9135c5",
       "classes/wheels/trv_at33.xml": "37b753dbe2131a9a2f064a901935927a284807f7312dae17d5b19952a626f18c",
       "classes/wheels/trv_at35.xml": "9ddcdbe86944a626b073e447621df5e3cdc5879768bc5becb1bbd9eaa2cfcf3e",
       "classes/wheels/trv_at37.xml": "c575c4b0d9d26882aef555abfe33b46d803767f5f5199bf491e89686e203abeb",
@@ -53,7 +53,7 @@
       "prebuild/meshes/trucks_mod_scout_tuning_trv_snorkel": "aac7c10076a0767904f799881924b28ed156143e5607a1eef06810458f64c64e",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_snorkelhilux": "aac7c10076a0767904f799881924b28ed156143e5607a1eef06810458f64c64e",
       "prebuild/meshes/trucks_mod_scout_tuning_trv_tapacajon": "342f849c20eeedb62c2625f11b5d76593fc13d27afcc47c09e211abebd8d2b39",
-      "prebuild/meshes/trucks_trv_hilux": "1289e7af0dc5bb1cbadb5b00837aade5a7da2857200c29f9d9a70858bcdb0086",
+      "prebuild/meshes/trucks_trv_hilux": "d0d8abb9cee29b7a47507f880a94715e8ee64d1fb67b8bd26a17ca8ccb9fb556",
       "prebuild/meshes/trucks_trv_tp03": "de25bafef54923751ef002faab18bef5dd66840c08e8662da281f0c498ca5d77",
       "prebuild/meshes/trucks_trv_tp07": "da0137d6cbb5de6b025a45b304327527fc4ef21f8c511604bfdc3de36155ccdc",
       "prebuild/meshes/wheel_trv_at33_rim": "cbea77c7434574408f6dce991789ab0ed34564954f7a94b1502898113aa239de",
@@ -92,6 +92,8 @@
       "prebuild/textures/pct/trucks_trv_qian__d_a.pct": "e9a074d99655860978450218ea8e9aba4c63ed80fed0b415ac80aac3351e3ddb",
       "prebuild/textures/pct/trucks_trv_qian__sh_d.pct": "b301b41be4010641dee1dfcdb18c2a73096c4288328f97696907108a315088dd",
       "prebuild/textures/pct/trucks_trv_tint__d.pct": "c05dcfeab1f6ad40e9a7c6f76bb52bedd4721ca02c785ff86372de9300e36bbf",
+      "prebuild/textures/pct/trucks_trv_window__d_a.pct": "9e73d1e27134cc377bb7aa493393944fea83ebb8dc0ba9a854dddbc8d6cb040f",
+      "prebuild/textures/pct/trucks_trv_window__sh_d.pct": "ab09269765c1973682a25a4e395b1aa06025ba9fb33f786eb3dd1fec37eb0a82",
       "prebuild/textures/pct/trucks_trvscreen__d_a.pct": "37e1acd49ff6f103105f2c9b89ed30be11e693600b5f11917b7ba978a0722e7d",
       "prebuild/textures/pct/trucks_trvscreen__em_d.pct": "37e1acd49ff6f103105f2c9b89ed30be11e693600b5f11917b7ba978a0722e7d"
     }
@@ -100,6 +102,16 @@
     "Hilux2026.pak": "12c3105097c673c9471463587478a23969a33d1ba6e136e6888bfa0f48351915",
     "pc.pak": "053ba2edcb63a9666480fe263f2f329bf3afd2946ef7423089a7d6a4c3a02f34"
   },
-  "release": "5.12",
+  "previous_5_12": {
+    "Hilux2026.pak": {
+      "classes/trucks/travo_copy.xml": "fc3012d7691685fa6b797b37d0708327fc3b5315e82f07ebc815a820e6250d89",
+      "prebuild/meshes/trucks_trv_hilux": "1289e7af0dc5bb1cbadb5b00837aade5a7da2857200c29f9d9a70858bcdb0086"
+    },
+    "pc.pak": {
+      "prebuild/textures/pct/trucks_trv_window__d_a.pct": null,
+      "prebuild/textures/pct/trucks_trv_window__sh_d.pct": null
+    }
+  },
+  "release": "5.12.1",
   "version": "5.0.1"
 }

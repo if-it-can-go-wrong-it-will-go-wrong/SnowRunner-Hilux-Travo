@@ -1,6 +1,6 @@
 # Hilux Travo for SnowRunner
 
-**English** · [Українською](README.uk.md) · [Download 5.12 for Windows x64](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/download/v5.12/Hilux-Travo-5.12-Windows-x64.zip) · [Release notes and checksum](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/tag/v5.12)
+**English** · [Українською](README.uk.md) · [Download 5.12.1 preview for Windows x64](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/download/v5.12.1/Hilux-Travo-5.12.1-Windows-x64.zip) · [Release notes and checksum](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/tag/v5.12.1)
 
 A left-hand-drive Hilux scout with a choice of two animated pop-up campers, five tyre sizes and three suspension heights. Built around **[Hilux 2026 by CarlosTrevino](https://mod.io/g/snowrunner/m/prueba-para-las-personas)**. The original truck stays in the store, so you can drive both and compare them.
 
@@ -8,10 +8,16 @@ A left-hand-drive Hilux scout with a choice of two animated pop-up campers, five
 
 *Two ways to set up the same pickup. The black Travo rides on 35″ tyres with a 50 mm lift. The white one sits on the stock suspension and 31″ tyres.*
 
+**5.12.1 preview** · [Previous release 5.12](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/tag/v5.12)
+
+Travo now uses a separate [inner glass surface](https://expeditions-guides.saber.games/truck_modding/general_info/fbx_file_structure/special_meshes/) for the driver's view. The camera and exterior use the same two glass textures. The new material has a lighter tint and no metallic finish. We checked the geometry and texture data. The view and reflections still need a visual check in SnowRunner. All four screenshots show 5.12.
+
+**Updating from the 5.12 Windows kit?** Close SnowRunner, extract the 5.12.1 ZIP into a new folder and choose **1** in `Travo.cmd`. Keep the original backup. The update preserves vehicle IDs, purchases and both camper sizes.
+
 ## Install on Windows
 
 1. Back up your save. In the SnowRunner Mod Browser, subscribe to **[Hilux 2026 by CarlosTrevino](https://mod.io/g/snowrunner/m/prueba-para-las-personas)**, let the download finish and enable it. The kit supports the original **Windows v5.0.1** files. Exit the game completely.
-2. Extract [the release ZIP](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/download/v5.12/Hilux-Travo-5.12-Windows-x64.zip) into a new writable folder outside the game and mod folders. Open **`Travo.cmd`**. On first run, press **Y** to download portable Python and NumPy. The launcher checks both downloads and keeps them in this folder.
+2. Extract [the release ZIP](https://github.com/if-it-can-go-wrong-it-will-go-wrong/SnowRunner-Hilux-Travo/releases/download/v5.12.1/Hilux-Travo-5.12.1-Windows-x64.zip) into a new writable folder outside the game and mod folders. Open **`Travo.cmd`**. On first run, press **Y** to download portable Python and NumPy. The launcher checks both downloads and keeps them in this folder.
 3. Choose **1** to install and confirm with **Y**. If prompted for a path, select the folder named `5690570` containing `Hilux2026.pak` and `pc.pak`.
 4. Keep the original mod enabled. Open **Truck Store → Scouts → Toyota Hilux Travo (Copy)** in a US garage. The base price is 30,500.
 
@@ -59,7 +65,7 @@ Fit the suspension first to unlock the larger sizes. The factory tyre has an out
 
 The original model was large for a double-cab pickup. Travo shortens the wheelbase by 670 mm and brings the overall length down by about 1.25 m. The suspension, attachment points, camera, wheel centres and body geometry were adjusted together.
 
-| Measured in the game files | Hilux 2026 v5.0.1 | Travo 5.12 |
+| Measured in the game files | Hilux 2026 v5.0.1 | Travo 5.12.1 |
 |---|---:|---:|
 | Class | Offroad | Scout |
 | Length with factory bumpers | 6,575 mm | 5,320 mm |
@@ -97,7 +103,7 @@ The truck, upgrades and camper controls have **English and Russian** in-game tex
 
 - **2 · Check** verifies the installed archives. A mod update or re-download can replace local changes. If Travo is missing, verify the files before loading your save. A different original version needs a compatible kit.
 - **3 · Restore** puts the verified original files back. Sell your Travo trucks and their upgrades in-game first, then exit SnowRunner. The backup is in `%LOCALAPPDATA%\HiluxTravo\5.12\5690570`.
-- Driving, wheel selection and both roof mechanisms were tested in-game with the development build. The Windows kit reproduces all 91 Travo entries and has been tested on copies for install, verification, rollback and restore. The combined subscription has yet to be verified in a live game. Co-op and consoles are untested.
+- Driving, wheel selection and both roof mechanisms were tested in-game with the development build. The Windows kit reproduces all 93 Travo entries and has been tested on copies for installation, upgrade from 5.12, verification, rollback and restore. The combined subscription has yet to be verified in a live game. Co-op and consoles are untested.
 
 [SnowRunner](https://www.focus-entmt.com/en/games/snowrunner) by Saber Interactive and Focus Entertainment · [Original Hilux 2026 by CarlosTrevino](https://mod.io/g/snowrunner/m/prueba-para-las-personas) · [Credits and third-party notices](NOTICE.md)
 

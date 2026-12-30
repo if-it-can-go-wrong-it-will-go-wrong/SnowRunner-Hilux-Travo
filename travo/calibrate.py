@@ -12,6 +12,7 @@ from zipfile import ZipFile
 import cockpit
 import details
 import fitment
+import glazing
 import i18n
 import numpy as np
 import rig
@@ -700,6 +701,8 @@ def conversion(donor):
         changes = cockpit.create(interim)
         changes[cockpit.truckpath] = truck_edits(changes[cockpit.truckpath])
         changes.update(fitment.create(interim, details.patch(changes[cockpit.bodypath])))
+        changes[cockpit.truckpath] = glazing.view(changes[cockpit.truckpath])
+        changes[cockpit.bodypath] = glazing.convert(changes[cockpit.bodypath])
         assert changes.keys() <= set(interim.namelist())
         for n in interim.namelist():
             buf = changes[n] if n in changes else interim.read(n)
@@ -719,6 +722,7 @@ def colours(donor):
     import zlib
 
     path = "prebuild/textures/pct/trucks_"
+    yield from glazing.textures(donor)
     template = donor.read(path + "NegroPantalla__d_a.pct")
     assert len(template) == 1398286 and template[38] == 51
     for file in sorted(DATA.glob("*.bc7z")):

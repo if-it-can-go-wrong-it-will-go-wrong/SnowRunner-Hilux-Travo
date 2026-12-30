@@ -100,6 +100,105 @@ def wheel_wells(data, front, textures):
                 assert "prebuild/textures/pct/" + path in textures.namelist()
 
 
+def check_wheel_sizes(z, xml, truck):
+    """Measure the packed geometry at its in-game scale, in millimetres."""
+    sizes = {
+        "trv_wheels_scout1": (775.2, 265, 18, None),
+        "trv_at33": (838.2, 285, 17, 9),
+        "trv_at35": (889, 315, 17, 10),
+        "trv_at37": (940, 315, 17, 10),
+        "trv_at39": (1016, 345.44, 17, 12),  # AT40 keeps the old identifier
+    }
+    wheels = {e.get("Type"): e for e in truck.findall(".//CompatibleWheels")}
+    for key, (diameter, width, seat, span) in sizes.items():
+        scale = float(wheels[key].get("Scale")) * 1000
+        assert abs(2 * scale - diameter) < .01
+        wheel = xml("wheels/" + key).find("TruckWheels")
+        for field in ("Width", "WidthRear"):
+            assert abs(float(wheel.get(field)) * scale - width) < .01
+
+        def verify(s):
+            v = geometry(s)[0].astype(float) * scale
+            radial = np.linalg.norm(v[:, :2], axis=1)
+            if part == "TruckTire":
+                # The older tread tips rise up to 1.25 mm past the collision
+                # radius. Use the carcass bead to check the mating diameter.
+                assert abs(2 * radial.max() - diameter) < 2.6
+                assert abs(np.ptp(v[:, 2]) - width) < .1
+                assert abs(radial.min() - seat * 12.7) < .5
+            elif span:
+                lip = v[abs(radial - seat * 12.7) < .04, 2]
+                assert len(lip) > 0
+                np.testing.assert_allclose([lip.min(), lip.max()],
+                                           [-span * 12.7, span * 12.7], atol=.02)
+        for part in ("TruckTire", "TruckRim"):
+            path = wheel.find(".//" + part).get("Mesh").replace("/", "_")
+            data = z.read("prebuild/meshes/" + path)
+            assert process(data, verify) == data
+
+
+def check_at40(z, xml, truck):
+    pairs = {e.get("Type"): e for e in truck.findall(".//CompatibleWheels")}
+    for key, front, rear in (("trv_at35", 1650, 1660), ("trv_at37", 1650, 1660),
+                             ("trv_at39", 1740, 1750)):
+        wheel = pairs[key]
+        assert abs(2000 * float(wheel.get("OffsetZ")) + 1530 - front) < 1e-5
+        assert abs(2000 * float(wheel.get("RearOffsetZ")) + 1555 - rear) < 1e-5
+    for key in ("trv_at33", "trv_wheels_scout1", "wheels_scout2"):
+        assert "OffsetZ" not in pairs[key].attrib
+    at = xml("wheels/trv_at39").find("TruckWheels")
+    r = float(pairs["trv_at39"].get("Scale"))
+    assert r == .508
+    tyre = at.find(".//TruckTire")
+    grip = tyre.find("WheelFriction")
+    assert tyre.get("Name") == "trv_at39_tire"
+    assert at.find(".//TruckRim").get("Name") == "trv_at39_rim"
+    assert tyre.find(".//UiDesc").get("UiName") == "UI_TRVC_AT40"
+    assert grip.get("UiName") == "UI_TIRE_TYPE_MUDTIRES_NAME"
+    assert [float(grip.get(k)) for k in ("BodyFriction", "BodyFrictionAsphalt",
+                                         "SubstanceFriction")] == [3, .5, 1.6]
+    assert "IsIgnoreIce" not in grip.attrib and tyre.find("WheelTracks") is not None
+    for name in ("rim", "tire"):
+        key = "trv_at39_" + name
+        data = z.read("prebuild/meshes/wheels_" + key)
+        assert data == z.read("prebuild/meshes/wheel_" + key)
+
+        def verify(s):
+            v, _, indices = geometry(s)
+            assert s["nv"] < 65536 and indices.max() < s["nv"]
+            for _, _, start, n, lo, count in stream(s):
+                group = indices[start:start + n]
+                assert group.min() >= lo and group.max() < lo + count
+            p = v.astype(float) * r * 1000
+            radial = np.linalg.norm(p[:, :2], axis=1)
+            if name == "tire":
+                assert abs(radial.max() - 508) < .1
+                assert abs(radial.min() - 215.9) < .5
+                for field in ("Width", "WidthRear"):
+                    assert abs(np.ptp(p[:, 2]) - float(at.get(field)) * r * 1000) < .1
+                assert s["stride"] == 32
+            else:
+                seat = p[np.isclose(radial, 215.9), 2]
+                np.testing.assert_allclose([seat.min(), seat.max()], [-152.4, 152.4], atol=.01)
+                assert s["stride"] == 28
+            poly = p[indices]
+            assert np.min(np.linalg.norm(np.cross(poly[:, 1] - poly[:, 0],
+                                                   poly[:, 2] - poly[:, 0]), axis=1)) > .01
+            # Every vertex must appear exactly once in the deformation table.
+            off = s["k"] + s["nv"] * s["stride"] + 6 * s["nt"] + 24
+            u32 = lambda j: int.from_bytes(data[j:j+4], "little")
+            cells = u32(off)
+            off += 4
+            seen = []
+            for _ in range(cells):
+                n = u32(off)
+                seen.extend(np.frombuffer(data, "<u4", n, off + 4).tolist())
+                off += (n+1)*4
+            assert sorted(seen) == list(range(s["nv"]))
+            assert len(data) == off + s["nv"] + 1
+        assert process(data, verify) == data
+
+
 def validate(root):
     with zipfile.ZipFile(root / "Hilux2026.pak") as z:
 
@@ -142,13 +241,15 @@ def validate(root):
         )
         lifts = xml("suspensions/trv_s_mod_scout").findall(".//SuspensionSet")
         assert len(lifts) == 3
-        for lift, limit in zip(lifts, (33, 35, 39)):
+        check_wheel_sizes(z, xml, tr)
+        check_at40(z, xml, tr)
+        for lift, limit in zip(lifts, (33, 35, 40)):
             allowed = base + min(
                 float(s.get("Height")) for s in lift.findall("Suspension")
             )
             assert sorted(
                 round(r / 0.0127) for r in kinds.values() if r <= allowed
-            ) == list(range(31, limit + 1, 2))
+            ) == [size for size in (31, 33, 35, 37, 40) if size <= limit]
         for code in ("03", "07"):
             for kg in (450, 800):
                 addon = xml("trucks/mod_scout_tuning/trv_tp" + code + "_" + str(kg))

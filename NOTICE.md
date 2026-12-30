@@ -12,7 +12,8 @@ Use this kit for personal, non-commercial play in SnowRunner only where you have
 
 - [SnowRunner](https://www.focus-entmt.com/en/games/snowrunner) was developed by Saber Interactive and published by Focus Entertainment. Gameplay screenshots in this guide illustrate the different builds, controls and fitment. All rights in the game and the depicted third-party works remain with their respective owners.
 - The independent camper models use public specifications and photos of the QIAN [TP03](https://www.qiancamper.com/product/tp03-slide-in-camper.html) and [TP07](https://www.qiancamper.com/product/tp07-slide-in-camper.html) as references. The rigid TP03 is a custom interpretation.
-- Toyota, Hilux, Travo, QIAN, Arctic Trucks, Raptor and other names or marks belong to their respective owners. They identify vehicles, products or visual references. This project is unofficial and has no implied sponsorship, approval or affiliation.
+- The custom wheel designs use [Hilux AT37 specifications](https://arctictrucks.com/uk/wp-content/uploads/sites/10/2021/03/UK-Hilux-AT37-Spec-Sheet-A5-DIGITAL-21.07.23-1.pdf), the [Icelandic Hilux AT40](https://arctictrucks.is/toyota-hilux-at40/) and [Mickey Thompson Baja Boss M/T](https://www.mickeythompsontires.com/en-us/tires/baja-boss-m-t_NA-247903) as references. Dimensions, offsets and tread are game approximations. Consult manufacturer fitment data for real vehicles.
+- Toyota, Hilux, Travo, QIAN, Arctic Trucks, Mickey Thompson, Raptor and other names or marks belong to their respective owners. They identify vehicles, products or visual references. This project is unofficial and has no implied sponsorship, approval or affiliation.
 
 ## Technical acknowledgements
 

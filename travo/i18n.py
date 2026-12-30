@@ -55,7 +55,7 @@ item(
     "Six-speed automatic. Final drive ratio 3.909.",
     "Шестиступенчатая автоматическая коробка передач. Главная пара 3,909.",
 )
-for mm, diam in [(0, 33), (50, 35), (90, 39)]:
+for mm, diam in [(0, 33), (50, 35), (90, 40)]:
     item(
         "trv_s_mod_scout",
         "LIFT" + str(mm),
@@ -254,7 +254,7 @@ item(
     "18-inch Hilux wheels.",
     "18-дюймовые диски Hilux.",
 )
-for diameter, width, rim in [(33, 285, 9), (35, 315, 10), (37, 315, 10), (39, 343, 10)]:
+for diameter, width, rim in [(33, 285, 9), (35, 315, 10), (37, 315, 10)]:
     ident = "AT" + str(diameter)
     e = "Travo " + ident + " R17"
     w = f"{ident} 17x{rim}"
@@ -274,6 +274,18 @@ for diameter, width, rim in [(33, 285, 9), (35, 315, 10), (37, 315, 10), (39, 34
         "17-inch Arctic Trucks wheels.",
         "17-дюймовые диски Arctic Trucks.",
     )
+
+
+item(
+    "trv_at39", "AT40", "Travo AT40 M/T R17", "Travo AT40 M/T R17",
+    "40x13.50 R17. Open tread for deep mud and loose snow. Requires +90 mm suspension.",
+    "40x13.50 R17. Крупные грунтозацепы для грязи и рыхлого снега. Нужна подвеска +90 мм.",
+)
+item(
+    "trv_at39", "AT40_RIM", "AT40 Silver 17x12", "AT40 17x12, серебристые",
+    "Deep-dish alloy wheels inspired by the Icelandic Hilux AT40.",
+    "Литые диски с глубокой полкой по образцу исландского Hilux AT40.",
+)
 
 
 def action(tp):

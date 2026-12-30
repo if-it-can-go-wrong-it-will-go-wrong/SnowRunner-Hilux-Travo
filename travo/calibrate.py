@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 import cockpit
 import details
+import expedition
 import fitment
 import glazing
 import i18n
@@ -434,8 +435,6 @@ def at_tire(radius, oe=False):
         a[:, 2] *= 0.265 / 0.315
     elif radius < 0.43:
         a[:, 2] *= 0.285 / 0.315
-    elif radius > 0.48:
-        a[:, 2] *= np.interp(r, [0.61, 0.71, 0.86], [1, 1.02, 0.3429 / 0.315])
     for k in (int.from_bytes(b[:4], "little") + 12, 751 - 52 - 24 - 24):
         struct.pack_into("<6f", b, k, *a.min(0), *a.max(0))
     assert geom(b, 1.0) == b
@@ -443,11 +442,12 @@ def at_tire(radius, oe=False):
 
 
 def wheels(dst):
-    for inch in (33, 35, 37, 39):
+    expedition.write(dst, mesh)
+    for inch in (33, 35, 37):
         radius = inch * 0.0127
         stem = "trv_at" + str(inch)
-        width = 0.285 if inch == 33 else 0.3429 if inch == 39 else 0.315
-        scale = {33: 0.4191, 35: 0.4445, 37: 0.47, 39: 0.4953}[inch]
+        width = 0.285 if inch == 33 else 0.315
+        scale = {33: 0.4191, 35: 0.4445, 37: 0.47}[inch]
         rim = at_rim(scale) if inch > 33 else geom(at_rim(scale), [1, 1, 0.9])
         tire = at_tire(radius)
         rim = rim.replace(b"Rin1\0", ("R" + str(inch) + "x").encode() + b"\0")
@@ -578,8 +578,9 @@ def tune(n, data):
         )
         for wheel in ("trv_at37", "wheels_scout2"):
             ET.SubElement(td, "CompatibleWheels", Scale="0.47", Type=wheel)
-        for wheel in ("trv_at39", "wheels_scout2"):
-            ET.SubElement(td, "CompatibleWheels", Scale="0.4953", Type=wheel)
+        ET.SubElement(td, "CompatibleWheels", Type=expedition.PART)
+        ET.SubElement(td, "CompatibleWheels", Scale="0.4953", Type="wheels_scout2")
+        expedition.fit(td)
         body = root.find(".//PhysicsModel/Body")
         for el in list(root.iter()):
             for sub in list(el):
@@ -707,7 +708,10 @@ def conversion(donor):
     with ZipFile(cache) as interim:
         changes = cockpit.create(interim)
         changes[cockpit.truckpath] = truck_edits(changes[cockpit.truckpath])
-        cab = details.patch(changes[cockpit.bodypath], wells.liner(True))
+        cab = details.patch(expedition.clearance(changes[cockpit.bodypath], body=True), wells.liner(True))
+        for part in ("parachoques_original", "bumper2"):
+            name = fitment.TUNE + part
+            changes[name] = expedition.clearance(interim.read(name))
         changes.update(fitment.create(interim, cab))
         tub = fitment.TUNE + fitment.BED
         changes[tub] = wells.bed(changes[tub])
@@ -734,6 +738,7 @@ def colours(donor):
     path = "prebuild/textures/pct/trucks_"
     yield from glazing.textures(donor)
     yield from wells.textures(donor)
+    yield from expedition.textures(donor)
     template = donor.read(path + "NegroPantalla__d_a.pct")
     assert len(template) == 1398286 and template[38] == 51
     for file in sorted(DATA.glob("*.bc7z")):
